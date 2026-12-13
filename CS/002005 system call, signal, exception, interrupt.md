@@ -130,4 +130,8 @@ A User Mode
              │
              ↓
        종료 또는 복귀
+
 ```
+
+Exception이 발생하면 CPU가 커널로 제어를 넘기고, 커널은 해당 Exception을 처리.
+그 처리 결과가 프로세스에 알려져야 한다면 Signal을 사용.

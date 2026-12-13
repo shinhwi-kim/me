@@ -13,7 +13,7 @@
 2. **Weighted Round Robin**: 서버 스펙에 따라 가중치를 둬서 더 좋은 서버가 더 많이 받게 함
 3. **Least Connections**: 현재 연결 수가 가장 적은 서버로 보냄. 요청 처리 시간이 서버마다/요청마다 다를 때 Round Robin보다 균형이 잘 맞음
 4. **Least Response Time**: 응답 시간 + 연결 수를 함께 고려
-5. **IP Hash / Consistent Hashing**: 클라이언트 IP(or 특정 key)를 해시해서 항상 같은 서버로 보냄 → **세션 고정(sticky session)**이 필요할 때 사용. 서버 추가/제거 시 영향 최소화하려면 consistent hashing 사용 (100005 샤딩과 같은 원리)
+5. **IP Hash / Consistent Hashing**: 클라이언트 IP(or 특정 key)를 해시해서 항상 같은 서버로 보냄 → **세션 고정(sticky session)**이 필요할 때 사용. 서버 추가/제거 시 영향 최소화하려면 consistent hashing 사용
 
 ## Health Check
 

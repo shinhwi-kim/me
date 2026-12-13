@@ -47,7 +47,7 @@ nums.map(function (x) {
 ---
 # named와의 성능 차이
 
-named function으로 쓰는게 더 무겁고, anonymous로 쓰는게 더 가볍고, 그런 식으로 보는거 보다는 함수가 언제 생성되고 어떻게 쓰이는지가 더 중요하다. 
+named function으로 쓰는게 더 무겁고, anonymous로 쓰는게 더 가볍고, 그런 식으로 보는거 보다는 함수가 언제 생성되고 어떻게 쓰이는지가, 그리고 가독성이 더 중요하다. 
 
 ```typescript
 

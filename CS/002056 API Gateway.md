@@ -21,7 +21,7 @@ Load Balancer = 서버 인스턴스 레벨의 교통정리
 
 - **라우팅**: URL/path 기반으로 어느 서비스로 보낼지 결정
 - **인증/인가**: 토큰 검증을 게이트웨이에서 공통으로 처리 → 각 서비스가 중복 구현 안 해도 됨
-- **Rate limiting / throttling**: 100011 참고, 서비스별/클라이언트별 정책 적용
+- **Rate limiting / throttling**: 서비스별/클라이언트별 정책 적용
 - **Request/Response 변환**: 프로토콜 변환(외부는 REST, 내부는 gRPC), 응답 aggregation(여러 서비스 응답을 하나로 합쳐서 클라이언트에 반환 — BFF 패턴과 연결)
 - **로깅/모니터링**: 진입점에서 트래픽 전체를 관측 가능
 - **TLS termination**: HTTPS를 게이트웨이에서 처리하고 내부망은 평문(또는 별도 mTLS)으로

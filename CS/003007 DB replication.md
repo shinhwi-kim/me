@@ -8,7 +8,7 @@
           ▼
       [Master] ── binlog/WAL 전송 ──▶ [Replica 1]
           │                        ▶ [Replica 2]
-        Read (강한 일관성 필요시)
+        Read (강한 일관성 필요시 Master를 직접 조회)
           
    [Replica 1], [Replica 2] ← Read (일반 조회 분산)
 ```

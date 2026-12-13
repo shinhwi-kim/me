@@ -111,6 +111,9 @@ browser -> CDN -> Origin 캐시 검증
 
 
 # 무효화 (purge)
+- 배포 시 정적 자산 파일명에 해시(content hash)를 붙여서 사실상 무효화 불필요하게 만드는 게 일반적 (`app.abc123.js`)
+- 즉시 무효화가 필요하면 CDN provider의 purge API 호출 (전체 edge에 전파되는데 약간의 지연 있음)
+
 #### Content Hash
 보통 static asset에 많이 씀
 ```
@@ -131,6 +134,7 @@ app.def456.js
 
 ```
 
+URL이 바뀌는 파일은 오래 캐싱하고, URL이 고정된 파일은 자주 확인하도록 함
 index.html은 짧게 캐싱하고 validation 하도록 설정
 그리고 index.html 안에는
 ```html
@@ -164,10 +168,6 @@ Purge /app.js
        └── 미국 Edge → 삭제
 ```
 
-## 무효화(purge)
-
-- 배포 시 정적 자산 파일명에 해시(content hash)를 붙여서 사실상 무효화 불필요하게 만드는 게 일반적 (`app.abc123.js`)
-- 즉시 무효화가 필요하면 CDN provider의 purge API 호출 (전체 edge에 전파되는데 약간의 지연 있음)
 
 ## query parameter (cache busting)
 > 쿼리 파라미터를 이용해서 캐시를 무효화하는 방법

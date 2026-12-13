@@ -13,8 +13,8 @@ Authentication
 
 Authorization
 - **RBAC (Role-Based Access Control)**: 역할(admin, user 등)에 권한을 매핑
-- **ABAC (Attribute-Based Access Control)**: 속성(부서, 시간대, 위치 등) 기반으로 동적 판단
-- **ACL (Access Control List)**: 리소스별로 누가 접근 가능한지 명시
+- **ABAC (Attribute-Based Access Control)**: 속성(팀, 시간대, 환경 등) 기반으로 동적 판단
+- **ACL (Access Control List)**: 리소스별로 누가 어떤 권한을 가지는지 명시
 - **PBAC / Policy 기반**: 정책 엔진(OPA 같은)으로 판단
 
 ## OAuth / OIDC 로그인 절차
@@ -49,7 +49,7 @@ https://accounts.google.com/o/oauth2/v2/auth?
 ```
 2.1. 로그인 성공하면 구글에서 "이 앱이 [~~~, email, 연락처, ...] 권한을 요청합니다" 동의 화면
 	(scope는 이미 3단계에서 url에 정해져있음)
-2.2 google 서버가브라우져에게 HTTP 302 리다이렉트 응답을 보냄
+2.2 google 서버가 브라우져에게 HTTP 302 리다이렉트 응답을 보냄
 	{
 		location: 처음 로그인 요청할때 받은 redirect_uri, 
 		code: 매우 짧은 수명(보통 **10분 이내, 대부분 1회용**)을 가진 authorization code,
@@ -94,6 +94,26 @@ grant_type=authorization_code
 - `id_token`: JWT, 디코딩하면 `{ "sub": "10987654321", "email": "hong@gmail.com", "email_verified": true, "aud": "shopping-mall-12345", "iss": "https://accounts.google.com", "exp": 1234567890 }` 같은 payload
 - `refresh_token`: access_token 만료 시 재사용
 ```
+
+id_token은 JWT이고
+aud: 이 토큰을 받도록 지정된 대상, 즉 backend의 OAuth Client ID
+sub: google이 발급한 고유 사용자 식별자 (유저)
+
+access_token은 JWT일수도있고 아닐수도있는데,
+```JSON
+{
+  "iss": "https://auth.google.com",
+  "sub": "user-123",
+  "aud": "google-calendar-api",
+  "scope": "calendar.readonly",
+  "exp": 1790000000
+}
+```
+이런식이라고 생각하면됨
+aud: google의 resource 서버 
+sub: 토큰의 주체 - 이건 user일수도있고 backend-server일 수도 있고
+scope: 할수있는 범위
+
 
 5. 쇼핑몰 서버에서 id_token 검증
 ```
@@ -179,7 +199,18 @@ Authorization: Bearer ya29.a0AfH6SMBx7...
 ```
 `sub`, `email`, `name`, `aud`, `iss`, `exp` 같은 claim 이름과 의미를 표준화
 ```
- 
+-> JWT 토큰으로 
+```JSON
+{
+  "iss": "https://accounts.google.com", // idp
+  "sub": "user-123", // 유저
+  "aud": "shopping-mall-a-client-id", // oauth client
+  "email": "user@example.com",
+  "exp": 1790000000
+}
+```
+oauth client에게 준 해당 토큰 발급자 설명
+
 2. userInfo 엔드포인트
 ```
 GET /oauth2/v3/userinfo
@@ -227,7 +258,7 @@ GET https://accounts.google.com/.well-known/openid-configuration
 ```
 
 이걸 추가하면 Google은 "사용자에게 아무것도 보여주지 말고, 세션이 있으면 바로 code를, 없으면 에러를 내놔"라고 동작해요. 화면 깜빡임 없이 완전히 조용하게 SSO를 처리할 수 있게 해주는 옵션이에요.
-
+(google session은 구글이 따로 관리함. 쇼핑몰A에서 계속 로그인 상태라고해서 google session이 유지되지 않음 - 쇼핑몰A는 자체토큰을 따로 쓰니까)
 
 #### OIDC / SAML 기반
 
@@ -271,3 +302,4 @@ document.forms[0].submit();
    Okta의 X.509 공개 인증서로 XML 서명 검증 (위변조 여부 확인)
    
 7. Slack 자체 세션 발급 (로그인 완료)
+

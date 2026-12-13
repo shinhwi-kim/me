@@ -186,3 +186,23 @@ setTimeout(() => {
 }, 0);
 ```
 microTask가 다음 microTask를 만들어서 MicroTask Queue가 비이질 않아서 timer callback이 실행이 안됨
+
+
+## process.nextTick
+> 노드 전용 큐, 지금 실행 중인 동기 코드가 끝나자마자, 다른 어떤 비동기 작업보다도 먼저 실행할 것을 담는 큐
+```
+현재 실행 중인 코드 (동기)
+ → process.nextTick 큐      ← Node 전용, Promise보다 먼저
+ → microtask 큐 (Promise)
+ → 다음 macrotask (타이머, I/O 콜백, setImmediate ...)
+```
+
+예시
+```js
+setTimeout(() => console.log('timeout'));
+Promise.resolve().then(() => console.log('promise'));
+process.nextTick(() => console.log('nextTick'));
+console.log('sync');
+
+// 출력: sync → nextTick → promise → timeout
+```
